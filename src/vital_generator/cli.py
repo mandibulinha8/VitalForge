@@ -331,6 +331,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     oracle_report.add_argument("pack_dir", type=Path)
     oracle_report.add_argument("--output", "-o", type=Path, required=True)
+
+    assisted = subparsers.add_parser(
+        "assisted-generate", help="genera desde prompt conservando los bloques oracle estables"
+    )
+    assisted.add_argument("base_preset", type=Path)
+    assisted.add_argument("--prompt", required=True)
+    assisted.add_argument("--checkpoint", type=Path, required=True)
+    assisted.add_argument("--output", "-o", type=Path, required=True)
+    assisted.add_argument("--embedding-base-url", default="http://127.0.0.1:8081")
+    assisted.add_argument("--embedding-model", required=True)
+    assisted.add_argument("--timeout", type=float, default=120.0)
     return parser
 
 
@@ -851,5 +862,19 @@ def main(argv: list[str] | None = None) -> int:
 
         report = score_oracle_listening(args.pack_dir, args.output)
         print(json.dumps({key: report[key] for key in ("scored", "required", "complete")}, indent=2))
+        return 0
+    if args.command == "assisted-generate":
+        from .assisted_generate import generate_assisted
+
+        report = generate_assisted(
+            args.base_preset,
+            args.prompt,
+            args.checkpoint,
+            args.output,
+            embedding_base_url=args.embedding_base_url,
+            embedding_model=args.embedding_model,
+            timeout=args.timeout,
+        )
+        print(json.dumps(report, indent=2))
         return 0
     return 2

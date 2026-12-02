@@ -640,6 +640,24 @@ vital-dataset oracle-experiment `
 El checkpoint incluye los rangos de `train` y el catálogo de recursos aprendido;
 la inferencia no abre el dataset. Este experimento tampoco usa CLAP.
 
+### Generación asistida desde un prompt
+
+El modo de mayor calidad conserva del preset base la estructura, osciladores,
+filtros y modulación, y genera movimiento, recursos y efectos desde texto:
+
+```powershell
+vital-dataset assisted-generate "data/raw/mi-base.vital" `
+  --prompt "dark aggressive neuro bass with metallic movement" `
+  --checkpoint models/oracle-block-v1.pt `
+  --embedding-base-url http://127.0.0.1:8081 `
+  --embedding-model "C:\models\embedding-model.gguf" `
+  --output generated/assisted-neuro.vital
+```
+
+El servidor de embeddings debe usar el mismo modelo de 384 dimensiones empleado
+al crear el dataset. La inferencia carga únicamente el preset base, el checkpoint
+y el servidor de embeddings; no consulta el dataset.
+
 Prepara la escucha ciega, incluyendo los originales correspondientes:
 
 ```powershell
