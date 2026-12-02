@@ -1,0 +1,13 @@
+{
+  "collections": {
+    "mi_coleccion": {
+      "path_prefix": "mi_coleccion/",
+      "source_url": "https://example.com/presets",
+      "author": "Nombre del autor",
+      "license": "CC0-1.0",
+      "training_allowed": true,
+      "redistribution_allowed": true,
+      "notes": "Sustituye este ejemplo por la licencia publicada por el autor."
+    }
+  }
+}

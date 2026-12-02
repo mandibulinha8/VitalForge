@@ -1,0 +1,15 @@
+{
+  "collections": {
+    "presetshare_vital": {
+      "path_prefix": "",
+      "source_url": "https://presetshare.com/",
+      "author": "Multiple PresetShare community authors",
+      "license": "PresetShare free community presets; no explicit site-wide license located",
+      "training_allowed": true,
+      "redistribution_allowed": false,
+      "license_verified": false,
+      "permission_basis": "User attestation that the downloaded presets permit free and commercial use",
+      "notes": "Local model-development use. Do not redistribute the original preset files or embedded samples/wavetables without author-specific permission."
+    }
+  }
+}
