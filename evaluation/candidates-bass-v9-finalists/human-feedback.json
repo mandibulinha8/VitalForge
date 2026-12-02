@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "summary": {
+    "foghorn": "weak",
+    "growl": "silent",
+    "reese": "mediocre but usable as a starting point",
+    "sub": "mediocre but usable as a starting point",
+    "wobble": "mediocre",
+    "global": "too much white noise"
+  },
+  "neuro": {
+    "101": "bad: whistles",
+    "102": "good",
+    "103": "bad: whistles",
+    "104": "bad: whistles",
+    "105": "good base but has whistles",
+    "106": "good and salvageable, minor whistle",
+    "107": "bad",
+    "108": "no whistles but mediocre"
+  }
+}

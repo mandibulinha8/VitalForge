@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "ratings": {
+    "S001": "good",
+    "S002": "bad",
+    "S003": "bad",
+    "S004": "bad",
+    "S005": "unrated",
+    "S006": "bad",
+    "S007": "weak",
+    "S008": "good",
+    "S009": "bad",
+    "S010": "good",
+    "S011": "bad",
+    "S012": "bad"
+  },
+  "per_method": {
+    "perturbed": {"good": 2, "weak": 0, "bad": 1, "unrated": 0},
+    "nearest": {"good": 1, "weak": 0, "bad": 1, "unrated": 1},
+    "cvae-direct": {"good": 0, "weak": 0, "bad": 3, "unrated": 0},
+    "cvae-ranked": {"good": 0, "weak": 1, "bad": 2, "unrated": 0}
+  },
+  "conclusion": "Controlled perturbation performed best. Ranking did not repair the CVAE's poor candidates; the main limitation is generation quality rather than candidate ordering."
+}

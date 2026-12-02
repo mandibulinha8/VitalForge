@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02",
+  "caption_alignment": "confirmed by listener for the audited sample",
+  "scores": {
+    "S001": 9.0,
+    "S002": 7.0,
+    "S003": 4.0,
+    "S004": 4.0,
+    "S005": null,
+    "S006": 8.0,
+    "S007": 8.0,
+    "S008": 6.0,
+    "S009": 8.5,
+    "S010": 6.5,
+    "S011": 8.0,
+    "S012": 9.0,
+    "S013": 5.0,
+    "S014": 7.0,
+    "S015": 9.0,
+    "S016": 7.5,
+    "S017": 5.5,
+    "S018": 8.0
+  },
+  "notes": {
+    "S005": "practically a sine wave with distortion"
+  },
+  "summary": {
+    "numeric_samples": 17,
+    "mean_score": 7.06,
+    "mean_by_subtype": {
+      "foghorn": 7.17,
+      "growl": 7.0,
+      "neuro": 6.67,
+      "reese": 8.33,
+      "sub": 5.67,
+      "wobble": 7.5
+    }
+  },
+  "conclusion": "Captions represent the perceived sound adequately. The CVAE generation stage, not caption quality, is the primary observed bottleneck."
+}
