@@ -78,6 +78,46 @@ def analyze_wav(path: Path) -> dict[str, float | int]:
     frame_db = 20.0 * np.log10(np.maximum(frame_rms, 1e-12))
     dynamic_range_db = float(np.percentile(frame_db, 95) - np.percentile(frame_db, 10))
 
+    stft_size = min(4096, len(mono))
+    stft_hop = max(1, stft_size // 4)
+    starts = range(0, max(len(mono) - stft_size + 1, 1), stft_hop)
+    spectra = []
+    stft_window = np.hanning(stft_size)
+    for start in starts:
+        frame = mono[start : start + stft_size]
+        if len(frame) < stft_size:
+            frame = np.pad(frame, (0, stft_size - len(frame)))
+        spectra.append(np.abs(np.fft.rfft(frame * stft_window)) ** 2)
+    spectrogram = np.stack(spectra, axis=1)
+    frame_energy = spectrogram.sum(axis=0)
+    active_frames = frame_energy > max(float(frame_energy.max()) * 1e-4, 1e-20)
+    stft_frequencies = np.fft.rfftfreq(stft_size, d=1.0 / sample_rate)
+    high_mask = stft_frequencies >= 1000.0
+    whistle_score = 0.0
+    whistle_peak_hz = 0.0
+    whistle_persistence = 0.0
+    if active_frames.any() and high_mask.any():
+        active_spectrum = spectrogram[:, active_frames]
+        high_spectrum = active_spectrum[high_mask]
+        high_totals = high_spectrum.sum(axis=0)
+        valid_high = high_totals > 1e-20
+        if valid_high.any():
+            high_spectrum = high_spectrum[:, valid_high]
+            high_totals = high_totals[valid_high]
+            dominance = high_spectrum.max(axis=0) / high_totals
+            peak_indices = high_spectrum.argmax(axis=0)
+            counts = np.bincount(peak_indices, minlength=high_spectrum.shape[0])
+            persistent_index = int(counts.argmax())
+            whistle_persistence = float(counts[persistent_index] / len(peak_indices))
+            high_frequencies = stft_frequencies[high_mask]
+            whistle_peak_hz = float(high_frequencies[persistent_index])
+            high_ratio = high_totals / active_spectrum[:, valid_high].sum(axis=0)
+            whistle_score = float(
+                np.percentile(dominance, 90)
+                * np.sqrt(whistle_persistence)
+                * np.sqrt(np.median(high_ratio))
+            )
+
     stereo_width = 0.0
     if samples.shape[1] == 2:
         mid = (samples[:, 0] + samples[:, 1]) * 0.5
@@ -115,4 +155,7 @@ def analyze_wav(path: Path) -> dict[str, float | int]:
         "dynamic_range_db": dynamic_range_db,
         "stereo_width": stereo_width,
         "stereo_correlation": stereo_correlation,
+        "whistle_score": whistle_score,
+        "whistle_peak_hz": whistle_peak_hz,
+        "whistle_persistence": whistle_persistence,
     }

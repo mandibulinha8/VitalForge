@@ -15,6 +15,7 @@ def create_blind_listening_pack(
     *,
     seed: int = 42,
     subtypes: set[str] | None = None,
+    mode: str = "standard",
 ) -> dict[str, object]:
     benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
     items = []
@@ -27,16 +28,32 @@ def create_blind_listening_pack(
         items.append((identity, entry, audio_path))
     items.sort(key=lambda item: item[0])
     output_dir.mkdir(parents=True, exist_ok=True)
-    sheet = [
-        "# Blind listening evaluation",
-        "",
-        "Vital version: `TODO` | Date: `TODO` | Listener: `TODO`",
-        "",
-        "Score 1–5. Do not open `answer-key.json` until scoring is complete.",
-        "",
-        "| ID | Audio | Bass | Quality | Prompt match | Predicted subtype | Notes |",
-        "|---|---|---:|---:|---:|---|---|",
-    ]
+    sheet = ["# Blind listening evaluation", ""]
+    if mode == "strategy":
+        sheet.extend(
+            [
+                f"Prompt: **{benchmark['prompt']}**",
+                "",
+                (
+                    "Score quality, prompt match and originality from 1–5. Do not open "
+                    "`answer-key.json` until scoring is complete."
+                ),
+                "",
+                "| ID | Audio | Quality | Prompt match | Originality | Artifacts / notes |",
+                "|---|---|---:|---:|---:|---|",
+            ]
+        )
+    else:
+        sheet.extend(
+            [
+                "Vital version: `TODO` | Date: `TODO` | Listener: `TODO`",
+                "",
+                "Score 1–5. Do not open `answer-key.json` until scoring is complete.",
+                "",
+                "| ID | Audio | Bass | Quality | Prompt match | Predicted subtype | Notes |",
+                "|---|---|---:|---:|---:|---|---|",
+            ]
+        )
     answers = []
     blind_audio = output_dir / "audio"
     blind_audio.mkdir(parents=True, exist_ok=True)
@@ -44,9 +61,14 @@ def create_blind_listening_pack(
         sample_id = f"S{index:03d}"
         blind_path = blind_audio / f"{sample_id}.wav"
         shutil.copy2(audio_path, blind_path)
-        sheet.append(
-            f"| {sample_id} | [WAV]({blind_path.resolve().as_posix()}) |  |  |  |  |  |"
-        )
+        if mode == "strategy":
+            sheet.append(
+                f"| {sample_id} | [WAV]({blind_path.resolve().as_posix()}) |  |  |  |  |"
+            )
+        else:
+            sheet.append(
+                f"| {sample_id} | [WAV]({blind_path.resolve().as_posix()}) |  |  |  |  |  |"
+            )
         answers.append(
             {
                 "id": sample_id,

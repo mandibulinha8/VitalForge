@@ -432,6 +432,80 @@ vital-dataset retrieve-bases "aggressive neuro bass with metallic movement" `
 El manifiesto conserva hashes, similitudes y procedencia. No copia ni redistribuye
 los presets originales.
 
+## Generar mutaciones controladas
+
+El motor modifica únicamente módulos activos y usa los tipos y rangos guardados
+en el perfil. Conserva estados `on/off`, rutas de modulación y recursos embebidos:
+
+```powershell
+vital-dataset mutate "data/raw/BASE.vital" `
+  --profile data/processed/ml-profile-bass-v6-train.json `
+  --intensity medium `
+  --count 8 `
+  --seed 42 `
+  --output-dir generated-mutations
+```
+
+Intensidades disponibles:
+
+- `soft`: dos bloques, cambios pequeños;
+- `medium`: tres bloques y transformación moderada;
+- `strong`: hasta cinco bloques y cambios amplios.
+
+Cada carpeta contiene `mutations.json` con la base, semilla, bloques, valores
+anteriores y nuevos, deltas normalizados y fuente de cada rango.
+
+## Medir novedad y diversidad
+
+Compara estados normalizados completos —controles continuos, binarios,
+categorías y modulaciones— y selecciona variantes suficientemente separadas:
+
+```powershell
+vital-dataset novelty "data/raw/BASE.vital" generated-mutations `
+  --profile data/processed/ml-profile-bass-v6-train.json `
+  --min-source-distance 0.0005 `
+  --min-pairwise-distance 0.00025 `
+  --top 8 `
+  --output data/processed/mutation-novelty.json
+```
+
+El informe incluye L1, RMS, fracción modificada, distancia por módulo, igualdad
+estructural y motivos de rechazo. Estos umbrales excluyeron las variantes suaves
+del experimento inicial y conservaron las medias y fuertes. La distancia de
+parámetros no sustituye la evaluación acústica de las siguientes tareas.
+
+## Renderizar y filtrar mutaciones
+
+Renderiza todas las variantes con Vital, aplica la selección diversa anterior y
+descarta artefactos acústicos antes de ordenar por calidad y novedad:
+
+```powershell
+vital-dataset screen-mutations generated-mutations `
+  --plugin "C:\Program Files\Common Files\VST3\Vital.vst3" `
+  --audio-root data/audio-eval/generated-mutations `
+  --novelty-report data/processed/mutation-novelty.json `
+  --top 8 `
+  --output data/processed/mutation-selection.json
+```
+
+El filtro detecta silencio, nivel inútil, clipping grave, combinación de ruido
+plano con exceso de agudos y tonos agudos estrechos persistentes. Esta última
+métrica es una alerta acústica conservadora y debe validarse mediante escucha;
+no se considera un sustituto de la evaluación humana.
+
+## Resultado de la validación final
+
+La prueba ciega cualitativa comparó la base recuperada, mutaciones suaves, medias
+y fuertes, y el CVAE limpio. Los tres CVAE produjeron ruido explotado. Las
+mutaciones suaves y medias conservaron perceptivamente el mismo wobble que la
+base. Entre las tres fuertes, solo una se consideró una base de neuro aprovechable
+y todavía requería edición.
+
+La conclusión es negativa pero útil: la distancia de parámetros no garantiza
+novedad perceptiva, y la recuperación de una sola base mediocre limita todas sus
+variantes. El sistema actual es un baseline experimental, no un generador de
+presets terminados ni suficientemente originales.
+
 ## Añadir presets nuevos y reentrenar
 
 ```text

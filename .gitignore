@@ -23,6 +23,7 @@ generated/
 /comparison-baselines-*/
 /generated-*/
 /listen-*/
+/validation-*/
 evaluation/**/audio/
 evaluation/**/presets/
 evaluation/**/LISTENING.md

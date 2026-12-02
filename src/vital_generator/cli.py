@@ -185,6 +185,7 @@ def build_parser() -> argparse.ArgumentParser:
     listening.add_argument("--output-dir", type=Path, required=True)
     listening.add_argument("--seed", type=int, default=42)
     listening.add_argument("--subtypes", nargs="+")
+    listening.add_argument("--mode", choices=("standard", "strategy"), default="standard")
 
     listening_report = subparsers.add_parser(
         "listening-report", help="resume escucha humana y la contrasta con CLAP"
@@ -235,6 +236,46 @@ def build_parser() -> argparse.ArgumentParser:
     retrieve.add_argument("--embedding-base-url", default="http://127.0.0.1:8081")
     retrieve.add_argument("--embedding-model", required=True)
     retrieve.add_argument("--output", "-o", type=Path, required=True)
+
+    mutate = subparsers.add_parser("mutate", help="genera mutaciones musicales controladas")
+    mutate.add_argument("source", type=Path)
+    mutate.add_argument("--profile", type=Path, required=True)
+    mutate.add_argument("--output-dir", type=Path, required=True)
+    mutate.add_argument("--intensity", choices=("soft", "medium", "strong"), default="medium")
+    mutate.add_argument("--count", type=int, default=8)
+    mutate.add_argument("--seed", type=int, default=42)
+
+    novelty = subparsers.add_parser("novelty", help="mide novedad y selecciona diversidad")
+    novelty.add_argument("source", type=Path)
+    novelty.add_argument("candidates_root", type=Path)
+    novelty.add_argument("--profile", type=Path, required=True)
+    novelty.add_argument("--min-source-distance", type=float, default=0.0005)
+    novelty.add_argument("--min-pairwise-distance", type=float, default=0.00025)
+    novelty.add_argument("--top", type=int, default=8)
+    novelty.add_argument("--output", "-o", type=Path, required=True)
+
+    screen = subparsers.add_parser("screen-mutations", help="renderiza y filtra mutaciones")
+    screen.add_argument("candidates_root", type=Path)
+    screen.add_argument("--plugin", type=Path, required=True)
+    screen.add_argument("--audio-root", type=Path, required=True)
+    screen.add_argument("--novelty-report", type=Path, required=True)
+    screen.add_argument("--top", type=int, default=8)
+    screen.add_argument("--reuse-audio", action="store_true")
+    screen.add_argument("--output", "-o", type=Path, required=True)
+
+    strategy = subparsers.add_parser("strategy-pack", help="prepara comparación ciega final")
+    strategy.add_argument("source", type=Path)
+    strategy.add_argument("--mutation-report", type=Path, required=True)
+    strategy.add_argument("--cvae-root", type=Path, required=True)
+    strategy.add_argument("--prompt", required=True)
+    strategy.add_argument("--per-strategy", type=int, default=3)
+    strategy.add_argument("--output-dir", type=Path, required=True)
+
+    structure_audit = subparsers.add_parser("structure-audit", help="audita topologías de Vital")
+    structure_audit.add_argument("dataset", type=Path)
+    structure_audit.add_argument("--split-dir", type=Path)
+    structure_audit.add_argument("--markdown", type=Path)
+    structure_audit.add_argument("--output", "-o", type=Path, required=True)
     return parser
 
 
@@ -484,6 +525,7 @@ def main(argv: list[str] | None = None) -> int:
             args.output_dir,
             seed=args.seed,
             subtypes=set(args.subtypes) if args.subtypes else None,
+            mode=args.mode,
         )
         print(json.dumps(report, indent=2))
         return 0
@@ -578,6 +620,108 @@ def main(argv: list[str] | None = None) -> int:
                         }
                         for item in report["results"]
                     ],
+                },
+                indent=2,
+            )
+        )
+        return 0
+    if args.command == "mutate":
+        from .mutation import generate_mutations
+
+        report = generate_mutations(
+            args.source,
+            args.profile,
+            args.output_dir,
+            intensity=args.intensity,
+            count=args.count,
+            seed=args.seed,
+        )
+        print(
+            json.dumps(
+                {
+                    "count": report["count"],
+                    "intensity": report["intensity"],
+                    "changes": [len(item["changes"]) for item in report["variants"]],
+                },
+                indent=2,
+            )
+        )
+        return 0
+    if args.command == "novelty":
+        from .novelty import analyze_novelty
+
+        report = analyze_novelty(
+            args.source,
+            args.candidates_root,
+            args.profile,
+            args.output,
+            min_source_distance=args.min_source_distance,
+            min_pairwise_distance=args.min_pairwise_distance,
+            top=args.top,
+        )
+        print(
+            json.dumps(
+                {
+                    key: report[key] for key in ("analyzed", "eligible", "selected")
+                },
+                indent=2,
+            )
+        )
+        return 0
+    if args.command == "screen-mutations":
+        from .audio_selection import render_and_select
+
+        report = render_and_select(
+            args.candidates_root,
+            args.plugin,
+            args.audio_root,
+            args.novelty_report,
+            args.output,
+            top=args.top,
+            reuse_audio=args.reuse_audio,
+        )
+        print(
+            json.dumps(
+                {
+                    key: report[key]
+                    for key in ("analyzed", "eligible", "rejected", "selected")
+                },
+                indent=2,
+            )
+        )
+        return 0
+    if args.command == "strategy-pack":
+        from .strategy_evaluation import prepare_strategy_comparison
+
+        report = prepare_strategy_comparison(
+            args.source,
+            args.mutation_report,
+            args.cvae_root,
+            args.output_dir,
+            prompt=args.prompt,
+            per_strategy=args.per_strategy,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "structure-audit":
+        from .structure_audit import audit_structures
+
+        report = audit_structures(
+            args.dataset,
+            args.output,
+            markdown=args.markdown,
+            split_dir=args.split_dir,
+        )
+        print(
+            json.dumps(
+                {
+                    key: report[key]
+                    for key in (
+                        "presets",
+                        "unique_parameter_hashes",
+                        "unique_structures",
+                        "unique_resource_sets",
+                    )
                 },
                 indent=2,
             )

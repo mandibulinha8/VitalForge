@@ -31,6 +31,7 @@ def test_low_sine_has_sub_energy_and_low_centroid(tmp_path: Path) -> None:
     assert features["silent"] == 0
     assert "clipped_sample_fraction" in features
     assert "spectral_rolloff_85_hz" in features
+    assert features["whistle_score"] >= 0.0
 
 
 def test_out_of_phase_stereo_is_wide(tmp_path: Path) -> None:
@@ -38,3 +39,10 @@ def test_out_of_phase_stereo_is_wide(tmp_path: Path) -> None:
     write_sine(path, 440.0, stereo=True)
     features = analyze_wav(path)
     assert features["stereo_width"] > 1000.0
+
+
+def test_high_sine_has_strong_whistle_score(tmp_path: Path) -> None:
+    path = tmp_path / "whistle.wav"
+    write_sine(path, 3000.0)
+    features = analyze_wav(path)
+    assert features["whistle_score"] > 0.12
