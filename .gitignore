@@ -8,8 +8,10 @@ __pycache__/
 data/raw/
 data/audio/
 data/audio-eval/
+data/audio-corpus/
 data/processed/
 data/splits/
+data/hierarchical/
 models/
 checkpoints/
 generated/
@@ -27,6 +29,7 @@ generated/
 evaluation/**/audio/
 evaluation/**/presets/
 evaluation/**/LISTENING.md
+evaluation/**/LISTENING-*.md
 evaluation/**/AUDIT.md
 evaluation/**/answer-key.json
 

@@ -276,6 +276,61 @@ def build_parser() -> argparse.ArgumentParser:
     structure_audit.add_argument("--split-dir", type=Path)
     structure_audit.add_argument("--markdown", type=Path)
     structure_audit.add_argument("--output", "-o", type=Path, required=True)
+
+    hierarchical = subparsers.add_parser(
+        "hierarchical-export", help="exporta los splits en bloques reversibles de Vital"
+    )
+    hierarchical.add_argument("--split-dir", type=Path, required=True)
+    hierarchical.add_argument("--preset-root", type=Path, default=Path("data/raw"))
+    hierarchical.add_argument("--output-dir", type=Path, required=True)
+
+    audio_corpus = subparsers.add_parser(
+        "audio-corpus", help="renderiza y analiza el corpus jerárquico sin CLAP"
+    )
+    audio_corpus.add_argument("--hierarchical-dir", type=Path, required=True)
+    audio_corpus.add_argument("--preset-root", type=Path, default=Path("data/raw"))
+    audio_corpus.add_argument("--plugin", type=Path, required=True)
+    audio_corpus.add_argument("--audio-root", type=Path, required=True)
+    audio_corpus.add_argument("--output-dir", type=Path, required=True)
+    audio_corpus.add_argument("--reuse-audio", action="store_true")
+    audio_corpus.add_argument("--sample-rate", type=int, default=48000)
+    audio_corpus.add_argument("--target-peak-dbfs", type=float, default=-1.0)
+
+    oracle_train = subparsers.add_parser(
+        "oracle-train", help="entrena las cabezas de bloques con estructura real"
+    )
+    oracle_train.add_argument("--train", type=Path, required=True)
+    oracle_train.add_argument("--validation", type=Path, required=True)
+    oracle_train.add_argument("--checkpoint", type=Path, required=True)
+    oracle_train.add_argument("--epochs", type=int, default=200)
+    oracle_train.add_argument("--seed", type=int, default=42)
+
+    oracle_run = subparsers.add_parser(
+        "oracle-experiment", help="sustituye bloques progresivamente y renderiza"
+    )
+    oracle_run.add_argument("--checkpoint", type=Path, required=True)
+    oracle_run.add_argument("--validation", type=Path, required=True)
+    oracle_run.add_argument("--plugin", type=Path, required=True)
+    oracle_run.add_argument("--output-dir", type=Path, required=True)
+    oracle_run.add_argument("--count", type=int, default=20)
+    oracle_run.add_argument("--seed", type=int, default=42)
+    oracle_run.add_argument("--sample-rate", type=int, default=48000)
+    oracle_run.add_argument("--target-peak-dbfs", type=float, default=-1.0)
+
+    oracle_listening = subparsers.add_parser(
+        "oracle-listening-pack", help="crea la evaluación ciega del experimento oracle"
+    )
+    oracle_listening.add_argument("--results", type=Path, required=True)
+    oracle_listening.add_argument("--corpus-dir", type=Path, required=True)
+    oracle_listening.add_argument("--output-dir", type=Path, required=True)
+    oracle_listening.add_argument("--seed", type=int, default=2027)
+    oracle_listening.add_argument("--batch-size", type=int, default=20)
+
+    oracle_report = subparsers.add_parser(
+        "oracle-listening-report", help="calcula la decisión absoluta tras la escucha"
+    )
+    oracle_report.add_argument("pack_dir", type=Path)
+    oracle_report.add_argument("--output", "-o", type=Path, required=True)
     return parser
 
 
@@ -726,5 +781,75 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
+        return 0
+    if args.command == "hierarchical-export":
+        from .hierarchical_dataset import export_hierarchical_dataset
+
+        report = export_hierarchical_dataset(
+            args.split_dir,
+            args.preset_root,
+            args.output_dir,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "audio-corpus":
+        from .audio_corpus import build_audio_corpus
+
+        report = build_audio_corpus(
+            args.hierarchical_dir,
+            args.preset_root,
+            args.plugin,
+            args.audio_root,
+            args.output_dir,
+            reuse_audio=args.reuse_audio,
+            sample_rate=args.sample_rate,
+            target_peak_dbfs=args.target_peak_dbfs,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "oracle-train":
+        from .oracle_model import train_oracle_model
+
+        report = train_oracle_model(
+            args.train,
+            args.validation,
+            args.checkpoint,
+            epochs=args.epochs,
+            seed=args.seed,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "oracle-experiment":
+        from .oracle_experiment import run_oracle_experiment
+
+        report = run_oracle_experiment(
+            args.checkpoint,
+            args.validation,
+            args.plugin,
+            args.output_dir,
+            count=args.count,
+            seed=args.seed,
+            sample_rate=args.sample_rate,
+            target_peak_dbfs=args.target_peak_dbfs,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "oracle-listening-pack":
+        from .oracle_listening import prepare_oracle_listening
+
+        report = prepare_oracle_listening(
+            args.results,
+            args.corpus_dir,
+            args.output_dir,
+            seed=args.seed,
+            batch_size=args.batch_size,
+        )
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "oracle-listening-report":
+        from .oracle_listening import score_oracle_listening
+
+        report = score_oracle_listening(args.pack_dir, args.output)
+        print(json.dumps({key: report[key] for key in ("scored", "required", "complete")}, indent=2))
         return 0
     return 2

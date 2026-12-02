@@ -57,6 +57,7 @@ def render_preset(
     *,
     sample_rate: int = 48000,
     tail_seconds: float = 2.0,
+    target_peak_dbfs: float = -1.0,
 ) -> dict[str, Any]:
     try:
         from pedalboard import load_plugin
@@ -66,7 +67,33 @@ def render_preset(
     if not plugin.is_instrument:
         raise RuntimeError(f"plugin is not an instrument: {plugin_path}")
     document = json.loads(preset_path.read_text(encoding="utf-8-sig"))
-    plugin.preset_data = vital_json_to_vstpreset(document, plugin.preset_data)
+    return render_document(
+        plugin,
+        document,
+        preset_path,
+        output_path,
+        events,
+        sample_rate=sample_rate,
+        tail_seconds=tail_seconds,
+        target_peak_dbfs=target_peak_dbfs,
+    )
+
+
+def render_document(
+    plugin: Any,
+    document: dict[str, Any],
+    preset_path: Path,
+    output_path: Path,
+    events: list[dict[str, Any]],
+    *,
+    sample_rate: int = 48000,
+    tail_seconds: float = 2.0,
+    target_peak_dbfs: float = -1.0,
+    template_data: bytes | None = None,
+) -> dict[str, Any]:
+    plugin.preset_data = vital_json_to_vstpreset(
+        document, template_data if template_data is not None else plugin.preset_data
+    )
     midi = []
     end = 0.0
     for event in events:
@@ -85,7 +112,10 @@ def render_preset(
         reset=True,
     )
     peak = float(np.max(np.abs(audio)))
-    pcm = np.clip(audio.T, -1.0, 1.0)
+    target_peak = float(10.0 ** (target_peak_dbfs / 20.0))
+    gain = min(1.0, target_peak / peak) if peak > 0 else 1.0
+    protected_audio = audio * gain
+    pcm = np.clip(protected_audio.T, -1.0, 1.0)
     pcm = np.round(pcm * 32767.0).astype("<i2")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(output_path), "wb") as output:
@@ -99,6 +129,9 @@ def render_preset(
         "sample_rate": sample_rate,
         "duration_seconds": duration,
         "peak_before_pcm_clip": peak,
+        "target_peak_dbfs": target_peak_dbfs,
+        "applied_gain": gain,
+        "attenuation_db": float(20.0 * np.log10(max(gain, 1e-12))),
     }
 
 

@@ -573,6 +573,91 @@ vital-dataset ml-resources data/splits/bass-v1/train.jsonl `
   --output data/processed/bass-resources-v3-train.json
 ```
 
+## Dataset jerárquico reversible
+
+Exporta cada split en bloques de estructura global, osciladores, filtros,
+movimiento, modulación, efectos y recursos:
+
+```powershell
+vital-dataset hierarchical-export `
+  --split-dir data/splits/bass-v1 `
+  --preset-root data/raw `
+  --output-dir data/hierarchical/bass-v1
+```
+
+El comando exige una reconstrucción JSON idéntica para cada preset y vuelve a
+comprobar que no exista leakage entre splits. Genera `train.jsonl`,
+`validation.jsonl`, `test.jsonl`, `manifest.json` y `train-constraints.json`.
+Este último contiene únicamente los rangos continuos y valores indexados
+observados en `train`; validación y test nunca amplían los límites del modelo.
+
+## Corpus de audio jerárquico
+
+Renderiza los tres splits con el mismo MIDI y une las métricas acústicas con la
+identidad, texto, etiquetas, embedding y referencia jerárquica de cada preset:
+
+```powershell
+vital-dataset audio-corpus `
+  --hierarchical-dir data/hierarchical/bass-v1 `
+  --preset-root data/raw `
+  --plugin "C:\Program Files\Common Files\VST3\Vital.vst3" `
+  --audio-root data/audio-corpus/bass-v1 `
+  --output-dir data/audio-corpus/bass-v1-metadata `
+  --sample-rate 48000 `
+  --target-peak-dbfs -1
+```
+
+Añade `--reuse-audio` para reanudar una ejecución. Los WAV se atenúan, sin hard
+clipping, hasta un máximo de −1 dBFS; el pico anterior y la ganancia aplicada se
+conservan en los metadatos. Se calculan métricas de nivel, espectro, dinámica,
+movimiento, estéreo, ruido tonal y silencio. Este corpus no usa CLAP.
+
+## Experimento oracle por bloques
+
+Entrena un tronco condicionado común con cabezas continuas separadas por bloque y
+una cabeza discreta para recursos. Solo se usa `train` para ajustar los pesos:
+
+```powershell
+vital-dataset oracle-train `
+  --train data/hierarchical/bass-v1/train.jsonl `
+  --validation data/hierarchical/bass-v1/validation.jsonl `
+  --checkpoint models/oracle-block-v1.pt `
+  --epochs 200
+```
+
+Sustituye por separado cada bloque de 20 presets de validación y después acumula
+las sustituciones hasta generar todos los bloques:
+
+```powershell
+vital-dataset oracle-experiment `
+  --checkpoint models/oracle-block-v1.pt `
+  --validation data/hierarchical/bass-v1/validation.jsonl `
+  --plugin "C:\Program Files\Common Files\VST3\Vital.vst3" `
+  --output-dir evaluation/oracle-progressive-v1 `
+  --count 20
+```
+
+El checkpoint incluye los rangos de `train` y el catálogo de recursos aprendido;
+la inferencia no abre el dataset. Este experimento tampoco usa CLAP.
+
+Prepara la escucha ciega, incluyendo los originales correspondientes:
+
+```powershell
+vital-dataset oracle-listening-pack `
+  --results evaluation/oracle-progressive-v1/results.jsonl `
+  --corpus-dir data/audio-corpus/bass-v1-metadata `
+  --output-dir evaluation/oracle-progressive-v1/listening
+```
+
+Completa `LISTENING-01.md` hasta `LISTENING-12.md` sin abrir
+`answer-key.json`. Después calcula la decisión absoluta:
+
+```powershell
+vital-dataset oracle-listening-report `
+  evaluation/oracle-progressive-v1/listening `
+  --output evaluation/oracle-progressive-v1/human-report.json
+```
+
 ## Tests
 
 ```powershell

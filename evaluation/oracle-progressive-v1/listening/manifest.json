@@ -1,0 +1,119 @@
+{
+  "format_version": 1,
+  "results": "evaluation\\oracle-progressive-v1\\results.jsonl",
+  "corpus": "data\\audio-corpus\\bass-v1-metadata",
+  "seed": 2027,
+  "blind": true,
+  "clips": 240,
+  "samples_per_condition": {
+    "all-generated": 20,
+    "cumulative-02-filters": 20,
+    "cumulative-03-movement": 20,
+    "cumulative-04-modulation": 20,
+    "cumulative-05-effects": 20,
+    "effects": 20,
+    "filters": 20,
+    "modulation": 20,
+    "movement": 20,
+    "original": 20,
+    "oscillators": 20,
+    "resources": 20
+  },
+  "batches": [
+    "LISTENING-01.md",
+    "LISTENING-02.md",
+    "LISTENING-03.md",
+    "LISTENING-04.md",
+    "LISTENING-05.md",
+    "LISTENING-06.md",
+    "LISTENING-07.md",
+    "LISTENING-08.md",
+    "LISTENING-09.md",
+    "LISTENING-10.md",
+    "LISTENING-11.md",
+    "LISTENING-12.md"
+  ],
+  "criteria": {
+    "quality_mean_min": 6.5,
+    "prompt_match_mean_min": 6.5,
+    "artifact_fraction_max": 0.1,
+    "silence_fraction_max": 0.0,
+    "severe_clipping_fraction_max": 0.05,
+    "noise_fraction_max": 0.1
+  },
+  "automatic_screening": {
+    "all-generated": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 2
+    },
+    "cumulative-02-filters": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 4
+    },
+    "cumulative-03-movement": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 2
+    },
+    "cumulative-04-modulation": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 2
+    },
+    "cumulative-05-effects": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 1
+    },
+    "effects": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 4
+    },
+    "filters": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 2
+    },
+    "modulation": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 3
+    },
+    "movement": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 4
+    },
+    "original": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 4
+    },
+    "oscillators": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 6
+    },
+    "resources": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "pre_gain_peak_over_1": 4
+    }
+  },
+  "clap": false
+}

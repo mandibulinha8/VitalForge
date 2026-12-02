@@ -1,0 +1,930 @@
+{
+  "format_version": 1,
+  "scored": 80,
+  "required": 240,
+  "complete": false,
+  "conditions": {
+    "all-generated": {
+      "scored": 10,
+      "quality_mean": 4.8,
+      "prompt_match_mean": 4.8,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "cumulative-02-filters": {
+      "scored": 7,
+      "quality_mean": 5.571428571428571,
+      "prompt_match_mean": 5.571428571428571,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "cumulative-03-movement": {
+      "scored": 7,
+      "quality_mean": 4.714285714285714,
+      "prompt_match_mean": 4.714285714285714,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "cumulative-04-modulation": {
+      "scored": 3,
+      "quality_mean": 5.0,
+      "prompt_match_mean": 5.0,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "cumulative-05-effects": {
+      "scored": 6,
+      "quality_mean": 6.0,
+      "prompt_match_mean": 6.0,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "effects": {
+      "scored": 7,
+      "quality_mean": 7.285714285714286,
+      "prompt_match_mean": 7.285714285714286,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "filters": {
+      "scored": 3,
+      "quality_mean": 3.0,
+      "prompt_match_mean": 3.0,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "modulation": {
+      "scored": 7,
+      "quality_mean": 4.714285714285714,
+      "prompt_match_mean": 4.714285714285714,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "movement": {
+      "scored": 8,
+      "quality_mean": 8.25,
+      "prompt_match_mean": 8.25,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "original": {
+      "scored": 9,
+      "quality_mean": 6.333333333333333,
+      "prompt_match_mean": 6.333333333333333,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "oscillators": {
+      "scored": 5,
+      "quality_mean": 5.4,
+      "prompt_match_mean": 5.4,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    },
+    "resources": {
+      "scored": 8,
+      "quality_mean": 7.5,
+      "prompt_match_mean": 7.5,
+      "artifact_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "severe_clipping_fraction": 0.0,
+      "noise_fraction": 0.0,
+      "passed": false
+    }
+  },
+  "scores": [
+    {
+      "id": "clip-001",
+      "condition": "effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-002",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-003",
+      "condition": "original",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-004",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-005",
+      "condition": "modulation",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-006",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-007",
+      "condition": "cumulative-02-filters",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-008",
+      "condition": "all-generated",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-009",
+      "condition": "effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-010",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-011",
+      "condition": "resources",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-012",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-013",
+      "condition": "original",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-014",
+      "condition": "cumulative-05-effects",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-015",
+      "condition": "oscillators",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-016",
+      "condition": "cumulative-03-movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-017",
+      "condition": "effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-018",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-019",
+      "condition": "modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-020",
+      "condition": "cumulative-02-filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-021",
+      "condition": "modulation",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-022",
+      "condition": "effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-023",
+      "condition": "cumulative-05-effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-024",
+      "condition": "cumulative-05-effects",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-025",
+      "condition": "original",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-026",
+      "condition": "oscillators",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-027",
+      "condition": "oscillators",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-028",
+      "condition": "cumulative-03-movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-029",
+      "condition": "cumulative-05-effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-030",
+      "condition": "modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-031",
+      "condition": "effects",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-032",
+      "condition": "original",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-033",
+      "condition": "oscillators",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-034",
+      "condition": "cumulative-03-movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-035",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-036",
+      "condition": "cumulative-04-modulation",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-037",
+      "condition": "effects",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-038",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-039",
+      "condition": "modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-040",
+      "condition": "all-generated",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-041",
+      "condition": "cumulative-05-effects",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-042",
+      "condition": "cumulative-03-movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-043",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-044",
+      "condition": "cumulative-02-filters",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-045",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-046",
+      "condition": "cumulative-05-effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-047",
+      "condition": "filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-048",
+      "condition": "cumulative-03-movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-049",
+      "condition": "all-generated",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-050",
+      "condition": "modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-051",
+      "condition": "effects",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-052",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-053",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-054",
+      "condition": "filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-055",
+      "condition": "original",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-056",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-057",
+      "condition": "cumulative-03-movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-058",
+      "condition": "cumulative-04-modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-059",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-060",
+      "condition": "oscillators",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-061",
+      "condition": "cumulative-04-modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-062",
+      "condition": "modulation",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-063",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-064",
+      "condition": "original",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-065",
+      "condition": "cumulative-03-movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-066",
+      "condition": "filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-067",
+      "condition": "movement",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-068",
+      "condition": "resources",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-069",
+      "condition": "cumulative-02-filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-070",
+      "condition": "resources",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-071",
+      "condition": "all-generated",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-072",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-073",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-074",
+      "condition": "cumulative-02-filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-075",
+      "condition": "original",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-076",
+      "condition": "movement",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-077",
+      "condition": "original",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-078",
+      "condition": "cumulative-02-filters",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-079",
+      "condition": "cumulative-02-filters",
+      "quality": 9,
+      "prompt_match": 9,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    },
+    {
+      "id": "clip-080",
+      "condition": "original",
+      "quality": 3,
+      "prompt_match": 3,
+      "silence": false,
+      "severe_clipping": false,
+      "noise": false,
+      "notes": ""
+    }
+  ]
+}

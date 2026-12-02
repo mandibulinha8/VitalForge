@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "checkpoint": "models\\oracle-block-v1.pt",
+  "validation": "data\\hierarchical\\bass-v1\\validation.jsonl",
+  "split": "validation",
+  "samples_per_condition": 20,
+  "seed": 42,
+  "sample_rate": 48000,
+  "target_peak_dbfs": -1.0,
+  "conditions": {
+    "oscillators": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 7
+    },
+    "filters": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 6
+    },
+    "movement": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 8
+    },
+    "modulation": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 6
+    },
+    "effects": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 5
+    },
+    "resources": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 8
+    },
+    "cumulative-02-filters": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 6
+    },
+    "cumulative-03-movement": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 7
+    },
+    "cumulative-04-modulation": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 3
+    },
+    "cumulative-05-effects": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 2
+    },
+    "all-generated": {
+      "samples": 20,
+      "silent": 0,
+      "pcm_clipped": 0,
+      "attenuated": 2
+    }
+  },
+  "total_renders": 220,
+  "clap": false
+}

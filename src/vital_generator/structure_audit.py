@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from .ml_features import BASS_SUBTYPES
-from .pipeline import read_jsonl
 from .parameter_types import module_for_parameter
+from .pipeline import read_jsonl
 
 STRUCTURAL_SUFFIXES = (
     "_destination",
