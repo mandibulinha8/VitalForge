@@ -60,8 +60,8 @@ Component map and design decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 ## Install
 
 ```powershell
-git clone https://github.com/mandibulinha8/vital-preset-generator.git
-cd vital-preset-generator
+git clone https://github.com/mandibulinha8/VitalForge.git
+cd VitalForge
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -U pip

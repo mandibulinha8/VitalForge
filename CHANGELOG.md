@@ -51,7 +51,7 @@ published with CI.
 
 ### Changed
 
-- Repository published as `mandibulinha8/vital-preset-generator` with
+- Repository published as `mandibulinha8/VitalForge` with
   unified commit authorship and a conventional-commit history.
 - `.gitignore` extended: local working documents, coverage, logs,
   environment files, build artifacts and OS junk.
