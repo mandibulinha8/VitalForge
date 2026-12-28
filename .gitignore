@@ -1,8 +1,27 @@
+# Environments, secrets and local config
 .venv/
+.env
+.env.*
+
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Test and lint caches
 .pytest_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build and distribution
+build/
+dist/
+
+# Logs
+*.log
 
 # Datasets, rendered audio and trained weights stay local.
 data/raw/
@@ -36,3 +55,15 @@ evaluation/**/answer-key.json
 !data/raw/.gitkeep
 !data/audio/.gitkeep
 !data/processed/.gitkeep
+
+# Local working documents (kept on disk, not published).
+/TASKS.md
+/SETUP.md
+/Architecture.md
+/BASELINE_V9.md
+/STRUCTURE_AUDIT.md
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
