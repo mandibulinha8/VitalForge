@@ -335,13 +335,16 @@ def build_parser() -> argparse.ArgumentParser:
     assisted = subparsers.add_parser(
         "assisted-generate", help="genera desde prompt conservando los bloques oracle estables"
     )
-    assisted.add_argument("base_preset", type=Path)
+    assisted.add_argument("base_preset", type=Path, nargs="?")
     assisted.add_argument("--prompt", required=True)
     assisted.add_argument("--checkpoint", type=Path, required=True)
     assisted.add_argument("--output", "-o", type=Path, required=True)
     assisted.add_argument("--embedding-base-url", default="http://127.0.0.1:8081")
     assisted.add_argument("--embedding-model", required=True)
     assisted.add_argument("--timeout", type=float, default=120.0)
+    assisted.add_argument("--base-root", type=Path, default=Path("data/raw"))
+    assisted.add_argument("--seed", type=int)
+    assisted.add_argument("--count", type=int, default=1)
     return parser
 
 
@@ -864,10 +867,55 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({key: report[key] for key in ("scored", "required", "complete")}, indent=2))
         return 0
     if args.command == "assisted-generate":
-        from .assisted_generate import generate_assisted
+        from .assisted_generate import (
+            choose_random_base,
+            choose_random_bases,
+            generate_assisted,
+            generate_assisted_batch,
+        )
 
+        if args.count < 1:
+            raise SystemExit("--count debe ser al menos 1")
+        if not args.checkpoint.is_file():
+            raise SystemExit(f"No existe el checkpoint: {args.checkpoint}")
+        base_preset = args.base_preset
+        if base_preset is not None and args.count > 1:
+            raise SystemExit(
+                "Para generar varios presets no indiques una base fija; "
+                "se elegirán bases aleatorias distintas."
+            )
+        if args.count > 1:
+            if args.output.suffix:
+                raise SystemExit("Con --count mayor que 1, --output debe ser una carpeta")
+            try:
+                bases = choose_random_bases(args.base_root, count=args.count, seed=args.seed)
+            except (FileNotFoundError, ValueError) as exc:
+                raise SystemExit(str(exc)) from exc
+            print(f"Bases aleatorias: {len(bases)}")
+            reports = generate_assisted_batch(
+                bases,
+                args.prompt,
+                args.checkpoint,
+                args.output,
+                embedding_base_url=args.embedding_base_url,
+                embedding_model=args.embedding_model,
+                timeout=args.timeout,
+            )
+            print(json.dumps({"count": len(reports), "outputs": reports}, indent=2))
+            return 0
+        if base_preset is None:
+            try:
+                base_preset = choose_random_base(args.base_root, seed=args.seed)
+            except FileNotFoundError as exc:
+                raise SystemExit(str(exc)) from exc
+            print(f"Base aleatoria: {base_preset}")
+        if not base_preset.is_file():
+            raise SystemExit(
+                f"No existe el preset base: {base_preset}. "
+                "Sustituye la ruta de ejemplo por un archivo .vital real."
+            )
         report = generate_assisted(
-            args.base_preset,
+            base_preset,
             args.prompt,
             args.checkpoint,
             args.output,
